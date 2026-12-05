@@ -1,8 +1,9 @@
-# SleepChecker
+# Sleep Checker
 
-A web app that puts how you *think* you slept next to how you *actually* slept. Each morning you do a one-minute check-in; the app saves it, pairs it with that night's device data, and shows the gap.
+A web app that puts how you *think* you slept next to how you *actually* slept. Each morning you do a one-minute check-in; the app saves it, pairs it with that night's device data, and shows the gap between the two.
 
-React + TypeScript front end, FastAPI + SQLAlchemy back end, PostgreSQL database. Both halves deploy together as one Vercel project, with the database on Neon.
+Stack:
+React + TypeScript front end, FastAPI + SQLAlchemy back end, PostgreSQL database. Deployed as a Vercel project using Neon.
 
 ## What's in the repo
 
@@ -30,7 +31,6 @@ All routes are under `/api`. Everything except register and login needs `Authori
 The date is the morning the user woke up. Interactive docs run at `/docs` when the server is up.
 
 ## Run it locally
-
 You need Python 3.12+, Node 18+, and a Postgres database (local, or a free Neon one).
 
 ```bash
@@ -45,16 +45,6 @@ cd frontend && npm install && npm run dev   # app on http://localhost:5173
 ```
 
 Tables are created automatically on first start. To check the production setup instead of the dev server, run `npm run build` in `frontend/` and open http://localhost:8000; FastAPI then serves the built app itself.
-
-## Deploy to Vercel with Neon
-
-1. Push this folder to a GitHub repo.
-2. In Vercel, **Add New → Project**, import the repo, and leave the root directory as the repo root. Vercel detects FastAPI from `requirements.txt` and `main.py`; `vercel.json` builds the React app first.
-3. In the project's **Storage** tab, add a **Neon** Postgres database and connect it to the project. This adds a `DATABASE_URL` environment variable. If yours has another name, add `DATABASE_URL` yourself using Neon's pooled connection string.
-4. In **Settings → Environment Variables**, add `JWT_SECRET` (a long random string, e.g., from the command above).
-5. Deploy. To load the demo account, run `python seed_demo.py` on your computer with `DATABASE_URL` set to the Neon connection string.
-
-If the Vercel build ever fails at the `npm` step, run `npm run build` in `frontend/` locally, remove `frontend/dist/` from `.gitignore`, commit the built folder, and delete the `buildCommand` line from `vercel.json`.
 
 ## How the numbers work
 
